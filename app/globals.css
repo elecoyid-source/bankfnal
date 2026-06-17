@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-green: #1B6B45;
+  --brand-dark: #0D3A22;
+  --brand-gold: #C9880A;
+  --accent-blue: #0D4F8C;
+  --success: #1B6B45;
+  --danger: #B22222;
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --border: #E0DDD6;
+  --text: #1A1A1A;
+  --text-2: #555555;
+  --text-3: #888888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Font utilities */
+.font-mono-num {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rate positive/negative */
+.rate-positive { color: #1a8a4a; }
+.rate-negative { color: #c0392b; }
+.rate-neutral  { color: var(--text-3); }
+
+/* Ticker animation */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-animate {
+  animation: ticker-scroll 50s linear infinite;
+}
+
+.ticker-animate:hover {
+  animation-play-state: paused;
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Skeleton loading */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e8e5df 25%, #f0ede8 50%, #e8e5df 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* Score bar */
+.score-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* Table hover row */
+.rate-row-hover:hover {
+  background-color: #fafaf8;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Amharic text */
+.font-ethiopic {
+  font-family: var(--font-ethiopic), 'Noto Sans Ethiopic', sans-serif;
+}
